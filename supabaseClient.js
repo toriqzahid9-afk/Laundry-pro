@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 
-// Ganti dengan URL dan API Key dari dashboard Supabase kamu
-const supabaseUrl = 'URL_SUPABASE_KAMU';
-const supabaseKey = 'ANON_PUBLIC_KEY_KAMU';
+// Ganti bagian di dalam tanda petik dengan data dari dashboard tadi
+const supabaseUrl = 'https://lvqzekxuypkitwbrtayv.supabase.co';
+const supabaseKey = 'EYJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.XXXXX...'; // Isi dengan API Key anon public kamu
 
 export const supabase = createClient(supabaseUrl, supabaseKey);
