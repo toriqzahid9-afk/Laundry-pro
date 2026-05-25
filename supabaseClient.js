@@ -1,7 +1,5 @@
-import { createClient } from '@supabase/supabase-js';
-
-// Ganti bagian di dalam tanda petik dengan data dari dashboard tadi
-const supabaseUrl = 'https://lvqzekxuypkitwbrtayv.supabase.co';
-const supabaseKey = 'EYJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.XXXXX...'; // Isi dengan API Key anon public kamu
-
-export const supabase = createClient(supabaseUrl, supabaseKey);
+// Kita gunakan window.supabase yang diambil dari CDN di HTML nanti
+export const supabase = window.supabase.createClient(
+    'https://lvqzekxuypkitwbrtayv.supabase.co',
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.BACA_KEY_ANON_PUBLIC_MU_DI_SINI'
+);

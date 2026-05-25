@@ -5,7 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LuvLaundry | Premium Laundry Management</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+    <script type="module" src="script.js"></script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -20,345 +22,369 @@
 
     <!-- Custom Styles -->
     <style>
-body { font-family: 'Inter', sans-serif; }
-.hide-scrollbar::-webkit-scrollbar { display: none; }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
 
-.tab-content {
-    display: none;
-    opacity: 0;
-    transform: translateY(10px);
-    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
-}
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
 
-.tab-content.active {
-    display: block;
-    opacity: 1;
-    transform: translateY(0);
-}
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+        }
 
-.nav-item.active {
-    background-color: #eef2ff;
-    color: #4f46e5;
-}
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
 
-.dark .nav-item.active {
-    background-color: rgba(79, 70, 229, 0.2);
-    color: #818cf8;
-}
+        .nav-item.active {
+            background-color: #eef2ff;
+            color: #4f46e5;
+        }
 
-/* Custom Checkbox for Wizard */
-.service-card-radio:checked + label {
-    border-color: #4f46e5;
-    background-color: #eef2ff;
-}
-.dark .service-card-radio:checked + label {
-    background-color: #312e81;
-    border-color: #6366f1;
-}
+        .dark .nav-item.active {
+            background-color: rgba(79, 70, 229, 0.2);
+            color: #818cf8;
+        }
 
-/* Custom scrollbar for horizontal areas */
-.scrollbar-thin::-webkit-scrollbar {
-    height: 4px;
-}
-.scrollbar-thin::-webkit-scrollbar-track {
-    background: transparent;
-}
-.scrollbar-thin::-webkit-scrollbar-thumb {
-    background: #e2e8f0;
-    border-radius: 10px;
-}
-.dark .scrollbar-thin::-webkit-scrollbar-thumb {
-    background: #334155;
-}
+        /* Custom Checkbox for Wizard */
+        .service-card-radio:checked+label {
+            border-color: #4f46e5;
+            background-color: #eef2ff;
+        }
 
-/* Scroll indicator animation */
-@keyframes scrollHint {
-    0%, 100% { transform: translateX(0); }
-    50% { transform: translateX(5px); }
-}
-.scroll-hint {
-    animation: scrollHint 2s infinite;
-}
+        .dark .service-card-radio:checked+label {
+            background-color: #312e81;
+            border-color: #6366f1;
+        }
 
-#wizardModal, #wizardBackdrop {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    opacity: 0;
-}
+        /* Custom scrollbar for horizontal areas */
+        .scrollbar-thin::-webkit-scrollbar {
+            height: 4px;
+        }
 
-#wizardModal {
-    transform: scale(0.95);
-}
+        .scrollbar-thin::-webkit-scrollbar-track {
+            background: transparent;
+        }
 
-#wizardModal.show {
-    opacity: 1;
-    transform: scale(1);
-}
+        .scrollbar-thin::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
 
-#wizardBackdrop.show {
-    opacity: 1;
-}
+        .dark .scrollbar-thin::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
 
-/* Hide number input arrows */
-input[type=number].hide-arrows::-webkit-inner-spin-button, 
-input[type=number].hide-arrows::-webkit-outer-spin-button { 
-    -webkit-appearance: none; 
-    margin: 0; 
-}
-input[type=number].hide-arrows {
-    -moz-appearance: textfield;
-}
+        /* Scroll indicator animation */
+        @keyframes scrollHint {
 
-/* SweetAlert2 Premium Styling */
-.swal2-popup {
-    font-family: 'Inter', sans-serif !important;
-    border-radius: 20px !important;
-    padding: 1.5rem !important;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2) !important;
-}
+            0%,
+            100% {
+                transform: translateX(0);
+            }
 
-.swal2-title {
-    font-size: 1.1rem !important;
-    font-weight: 700 !important;
-}
+            50% {
+                transform: translateX(5px);
+            }
+        }
 
-.swal2-html-container {
-    font-size: 0.9rem !important;
-    color: #94a3b8 !important;
-}
+        .scroll-hint {
+            animation: scrollHint 2s infinite;
+        }
 
-.swal2-timer-progress-bar {
-    background: linear-gradient(to right, #6366f1, #a855f7) !important;
-}
+        #wizardModal,
+        #wizardBackdrop {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+        }
 
-</style>
+        #wizardModal {
+            transform: scale(0.95);
+        }
+
+        #wizardModal.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        #wizardBackdrop.show {
+            opacity: 1;
+        }
+
+        /* Hide number input arrows */
+        input[type=number].hide-arrows::-webkit-inner-spin-button,
+        input[type=number].hide-arrows::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input[type=number].hide-arrows {
+            -moz-appearance: textfield;
+        }
+
+        /* SweetAlert2 Premium Styling */
+        .swal2-popup {
+            font-family: 'Inter', sans-serif !important;
+            border-radius: 20px !important;
+            padding: 1.5rem !important;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2) !important;
+        }
+
+        .swal2-title {
+            font-size: 1.1rem !important;
+            font-weight: 700 !important;
+        }
+
+        .swal2-html-container {
+            font-size: 0.9rem !important;
+            color: #94a3b8 !important;
+        }
+
+        .swal2-timer-progress-bar {
+            background: linear-gradient(to right, #6366f1, #a855f7) !important;
+        }
+    </style>
 
     <!-- Tailwind Config & External Script -->
     <script>
-// --- Tailwind Configuration ---
-tailwind.config = {
-    darkMode: 'class',
-    theme: {
-        extend: {
-            colors: {
-                indigo: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 900: '#312e81' },
-                slate: { 50: '#f8fafc', 100: '#f1f5f9', 800: '#1e293b', 900: '#0f172a' }
+        // --- Supabase Configuration ---
+        // TODO: Minta user untuk mengganti ini dengan URL dan Key dari project Supabase mereka.
+        const supabaseUrl = 'https://zinkkvnbmilelgazfbkb.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.ey...'; // kunci anon kamu yang panjang
+        const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+        // --- Tailwind Configuration ---
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        indigo: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 900: '#312e81' },
+                        slate: { 50: '#f8fafc', 100: '#f1f5f9', 800: '#1e293b', 900: '#0f172a' }
+                    }
+                }
             }
         }
-    }
-}
 
-// --- Global State ---
-let userRole = localStorage.getItem('userRole') || 'user';
-let userName = localStorage.getItem('userName') || 'Pelanggan';
+        // --- Global State ---
+        let userRole = localStorage.getItem('userRole') || 'user';
+        let userName = localStorage.getItem('userName') || 'Pelanggan';
 
-// --- UI Toggles ---
-function toggleSidebar() {
-    const sidebar = document.getElementById('sidebar');
-    const backdrop = document.getElementById('sidebarBackdrop');
-    if (sidebar) sidebar.classList.toggle('-translate-x-full');
-    if (backdrop) backdrop.classList.toggle('hidden');
-}
-
-function toggleDarkMode() {
-    const html = document.documentElement;
-    const themeIcon = document.getElementById('themeIcon');
-
-    if (html.classList.contains('dark')) {
-        html.classList.remove('dark');
-        html.classList.add('light');
-        if (themeIcon) themeIcon.classList.replace('ph-sun', 'ph-moon');
-        localStorage.setItem('theme', 'light');
-    } else {
-        html.classList.remove('light');
-        html.classList.add('dark');
-        if (themeIcon) themeIcon.classList.replace('ph-moon', 'ph-sun');
-        localStorage.setItem('theme', 'dark');
-    }
-}
-
-function logout() {
-    if (confirm('Apakah Anda yakin ingin keluar dari dashboard?')) {
-        // Hapus session/auth jika ada (opsional)
-        // localStorage.removeItem('isLoggedIn'); 
-        window.location.href = 'landing.html';
-    }
-}
-
-function initTheme() {
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    const html = document.documentElement;
-    const themeIcon = document.getElementById('themeIcon');
-
-    if (savedTheme === 'dark') {
-        html.classList.add('dark');
-        html.classList.remove('light');
-        if (themeIcon) themeIcon.classList.replace('ph-moon', 'ph-sun');
-    } else {
-        html.classList.add('light');
-        html.classList.remove('dark');
-        if (themeIcon) themeIcon.classList.replace('ph-sun', 'ph-moon');
-    }
-}
-
-// --- SPA Navigation Logic ---
-let switchTab; // Global reference
-
-function checkRole() {
-    userRole = localStorage.getItem('userRole') || 'user';
-    userName = localStorage.getItem('userName') || 'Pelanggan';
-
-    // Update sidebar profile
-    const nameEl = document.getElementById('sidebarUserName');
-    const roleEl = document.getElementById('sidebarUserRole');
-    const avatarEl = document.getElementById('sidebarUserAvatar');
-    
-    if (nameEl) nameEl.innerText = userName;
-    if (roleEl) {
-        if (userName === 'Admin Pemilik') {
-            roleEl.innerText = 'Admin Pemilik';
-        } else {
-            roleEl.innerText = userRole === 'admin' ? 'Administrator' : 'Member';
+        // --- UI Toggles ---
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            if (sidebar) sidebar.classList.toggle('-translate-x-full');
+            if (backdrop) backdrop.classList.toggle('hidden');
         }
-    }
-    if (avatarEl) {
-        if (userName === 'Admin Pemilik') {
-            avatarEl.src = 'https://placehold.co/100x100/4f46e5/ffffff?text=AP';
-        } else if (userRole === 'customer') {
-            avatarEl.src = 'https://placehold.co/100x100/4f46e5/ffffff?text=PS';
-        } else {
-            avatarEl.src = 'https://placehold.co/100x100/4f46e5/ffffff?text=BU';
-        }
-    }
 
-    // Hide dashboard & settings if not admin
-    const navDashboard = document.getElementById('nav-dashboard');
-    const navSettings = document.getElementById('nav-settings');
-    if (userRole !== 'admin') {
-        if (navDashboard) navDashboard.style.setProperty('display', 'none', 'important');
-        if (navSettings) navSettings.style.setProperty('display', 'none', 'important');
-        
-        // Aggressive removal of settings content for non-admins
-        const tabSettings = document.getElementById('tab-settings');
-        if (tabSettings) {
-            tabSettings.innerHTML = `
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const themeIcon = document.getElementById('themeIcon');
+
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                if (themeIcon) themeIcon.classList.replace('ph-sun', 'ph-moon');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.remove('light');
+                html.classList.add('dark');
+                if (themeIcon) themeIcon.classList.replace('ph-moon', 'ph-sun');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        function logout() {
+            if (confirm('Apakah Anda yakin ingin keluar dari dashboard?')) {
+                // Hapus session/auth jika ada (opsional)
+                // localStorage.removeItem('isLoggedIn'); 
+                window.location.href = 'landing.html';
+            }
+        }
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            const html = document.documentElement;
+            const themeIcon = document.getElementById('themeIcon');
+
+            if (savedTheme === 'dark') {
+                html.classList.add('dark');
+                html.classList.remove('light');
+                if (themeIcon) themeIcon.classList.replace('ph-moon', 'ph-sun');
+            } else {
+                html.classList.add('light');
+                html.classList.remove('dark');
+                if (themeIcon) themeIcon.classList.replace('ph-sun', 'ph-moon');
+            }
+        }
+
+        // --- SPA Navigation Logic ---
+        let switchTab; // Global reference
+
+        function checkRole() {
+            userRole = localStorage.getItem('userRole') || 'user';
+            userName = localStorage.getItem('userName') || 'Pelanggan';
+
+            // Update sidebar profile
+            const nameEl = document.getElementById('sidebarUserName');
+            const roleEl = document.getElementById('sidebarUserRole');
+            const avatarEl = document.getElementById('sidebarUserAvatar');
+
+            if (nameEl) nameEl.innerText = userName;
+            if (roleEl) {
+                if (userName === 'Admin Pemilik') {
+                    roleEl.innerText = 'Admin Pemilik';
+                } else {
+                    roleEl.innerText = userRole === 'admin' ? 'Administrator' : 'Member';
+                }
+            }
+            if (avatarEl) {
+                if (userName === 'Admin Pemilik') {
+                    avatarEl.src = 'https://placehold.co/100x100/4f46e5/ffffff?text=AP';
+                } else if (userRole === 'customer') {
+                    avatarEl.src = 'https://placehold.co/100x100/4f46e5/ffffff?text=PS';
+                } else {
+                    avatarEl.src = 'https://placehold.co/100x100/4f46e5/ffffff?text=BU';
+                }
+            }
+
+            // Hide dashboard & settings if not admin
+            const navDashboard = document.getElementById('nav-dashboard');
+            const navSettings = document.getElementById('nav-settings');
+            if (userRole !== 'admin') {
+                if (navDashboard) navDashboard.style.setProperty('display', 'none', 'important');
+                if (navSettings) navSettings.style.setProperty('display', 'none', 'important');
+
+                // Aggressive removal of settings content for non-admins
+                const tabSettings = document.getElementById('tab-settings');
+                if (tabSettings) {
+                    tabSettings.innerHTML = `
                 <div class="text-center py-20">
                     <i class="ph ph-lock text-6xl text-slate-200 mb-4"></i>
                     <h3 class="text-xl font-bold text-slate-400">Akses Terbatas</h3>
                     <p class="text-slate-500">Halaman ini hanya dapat diakses oleh administrator.</p>
                 </div>
             `;
-        }
-    } else {
-        if (navDashboard) navDashboard.style.display = 'flex';
-        if (navSettings) navSettings.style.display = 'flex';
-    }
-}
-
-function initSPA() {
-    checkRole();
-    const navItems = document.querySelectorAll('.nav-item');
-    const breadcrumb = document.getElementById('breadcrumb-active');
-
-    switchTab = (tabId, updateHistory = true) => {
-        if (userRole !== 'admin' && (tabId === 'dashboard' || tabId === 'settings')) {
-            tabId = 'history'; // Force redirect to history if not admin
-        }
-
-        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-        navItems.forEach(item => item.classList.remove('active'));
-
-        const targetTab = document.getElementById(`tab-${tabId}`);
-        const targetNav = document.querySelector(`[data-tab="${tabId}"]`);
-
-        if (targetTab) {
-            targetTab.classList.add('active');
-            if (targetNav) {
-                targetNav.classList.add('active');
-                breadcrumb.innerText = targetNav.innerText.trim();
+                }
+            } else {
+                if (navDashboard) navDashboard.style.display = 'flex';
+                if (navSettings) navSettings.style.display = 'flex';
             }
-            if (updateHistory) window.history.pushState({ tabId }, '', `#${tabId}`);
         }
 
-        if (window.innerWidth < 1024) {
-            const sidebar = document.getElementById('sidebar');
-            const backdrop = document.getElementById('sidebarBackdrop');
-            if (sidebar) sidebar.classList.add('-translate-x-full');
-            if (backdrop) backdrop.classList.add('hidden');
+        function initSPA() {
+            checkRole();
+            const navItems = document.querySelectorAll('.nav-item');
+            const breadcrumb = document.getElementById('breadcrumb-active');
+
+            switchTab = (tabId, updateHistory = true) => {
+                if (userRole !== 'admin' && (tabId === 'dashboard' || tabId === 'settings')) {
+                    tabId = 'history'; // Force redirect to history if not admin
+                }
+
+                document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+                navItems.forEach(item => item.classList.remove('active'));
+
+                const targetTab = document.getElementById(`tab-${tabId}`);
+                const targetNav = document.querySelector(`[data-tab="${tabId}"]`);
+
+                if (targetTab) {
+                    targetTab.classList.add('active');
+                    if (targetNav) {
+                        targetNav.classList.add('active');
+                        breadcrumb.innerText = targetNav.innerText.trim();
+                    }
+                    if (updateHistory) window.history.pushState({ tabId }, '', `#${tabId}`);
+                }
+
+                if (window.innerWidth < 1024) {
+                    const sidebar = document.getElementById('sidebar');
+                    const backdrop = document.getElementById('sidebarBackdrop');
+                    if (sidebar) sidebar.classList.add('-translate-x-full');
+                    if (backdrop) backdrop.classList.add('hidden');
+                }
+            };
+
+            navItems.forEach(item => {
+                item.addEventListener('click', () => switchTab(item.getAttribute('data-tab')));
+            });
+
+            window.addEventListener('popstate', (e) => {
+                const tabId = e.state?.tabId || 'dashboard';
+                switchTab(tabId, false);
+            });
+
+            const initialTab = window.location.hash.replace('#', '') || 'pricing';
+            switchTab(initialTab, false);
+            loadDashboardStats();
         }
-    };
 
-    navItems.forEach(item => {
-        item.addEventListener('click', () => switchTab(item.getAttribute('data-tab')));
-    });
+        // --- Wizard Logic ---
+        let currentStep = 1;
 
-    window.addEventListener('popstate', (e) => {
-        const tabId = e.state?.tabId || 'dashboard';
-        switchTab(tabId, false);
-    });
+        function openOrderWizard(serviceType = null) {
+            if (serviceType) {
+                const radio = document.getElementById(`sv_${serviceType}`);
+                if (radio) radio.checked = true;
+            }
 
-    const initialTab = window.location.hash.replace('#', '') || 'pricing';
-    switchTab(initialTab, false);
-    loadDashboardStats();
-}
+            // Set default date to today
+            const dateInput = document.getElementById('pickupDate');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.value = today;
+            }
 
-// --- Wizard Logic ---
-let currentStep = 1;
+            document.getElementById('orderWizard').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('wizardBackdrop').classList.add('show');
+                document.getElementById('wizardModal').classList.add('show');
+            }, 10);
 
-function openOrderWizard(serviceType = null) {
-    if (serviceType) {
-        const radio = document.getElementById(`sv_${serviceType}`);
-        if (radio) radio.checked = true;
-    }
+            // Show Notification
+            let serviceLabel = 'Layanan Kami';
+            if (serviceType === 'kiloan') serviceLabel = 'Cuci Kiloan';
+            if (serviceType === 'premium') serviceLabel = 'Satuan Premium';
+            if (serviceType === 'shoes') serviceLabel = 'Sepatu & Tas';
 
-    // Set default date to today
-    const dateInput = document.getElementById('pickupDate');
-    if (dateInput) {
-        const today = new Date().toISOString().split('T')[0];
-        dateInput.value = today;
-    }
-
-    document.getElementById('orderWizard').classList.remove('hidden');
-    setTimeout(() => {
-        document.getElementById('wizardBackdrop').classList.add('show');
-        document.getElementById('wizardModal').classList.add('show');
-    }, 10);
-
-    // Show Notification
-    let serviceLabel = 'Layanan Kami';
-    if (serviceType === 'kiloan') serviceLabel = 'Cuci Kiloan';
-    if (serviceType === 'premium') serviceLabel = 'Satuan Premium';
-    if (serviceType === 'shoes') serviceLabel = 'Sepatu & Tas';
-    
-    showWelcomeToast(serviceLabel);
-}
-
-function showWelcomeToast(serviceName) {
-    const Toast = Swal.mixin({
-        toast: true,
-        position: 'top-end',
-        showConfirmButton: false,
-        timer: 4000,
-        timerProgressBar: true,
-        background: '#1e2130',
-        color: '#ffffff',
-        iconColor: '#6366f1',
-        didOpen: (toast) => {
-            toast.addEventListener('mouseenter', Swal.stopTimer)
-            toast.addEventListener('mouseleave', Swal.resumeTimer)
+            showWelcomeToast(serviceLabel);
         }
-    });
 
-    Toast.fire({
-        icon: 'success',
-        title: 'Pilihan Cerdas, Bro!',
-        text: `Layanan ${serviceName} siap memberikan perawatan premium untuk pakaian Anda. Yuk, lengkapi detailnya! ✨`
-    });
-}
+        function showWelcomeToast(serviceName) {
+            const Toast = Swal.mixin({
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 4000,
+                timerProgressBar: true,
+                background: '#1e2130',
+                color: '#ffffff',
+                iconColor: '#6366f1',
+                didOpen: (toast) => {
+                    toast.addEventListener('mouseenter', Swal.stopTimer)
+                    toast.addEventListener('mouseleave', Swal.resumeTimer)
+                }
+            });
 
-function showNotifications() {
-    Swal.fire({
-        title: 'Welcome to LuvLaundry!',
-        html: `
+            Toast.fire({
+                icon: 'success',
+                title: 'Pilihan Cerdas, Bro!',
+                text: `Layanan ${serviceName} siap memberikan perawatan premium untuk pakaian Anda. Yuk, lengkapi detailnya! ✨`
+            });
+        }
+
+        function showNotifications() {
+            Swal.fire({
+                title: 'Welcome to LuvLaundry!',
+                html: `
             <div class="text-left space-y-4 mt-4">
                 <div class="p-5 bg-slate-900/50 rounded-2xl border border-slate-700">
                     <div class="flex items-center gap-3 mb-3">
@@ -379,277 +405,297 @@ function showNotifications() {
                 </div>
             </div>
         `,
-        background: '#1e2130',
-        color: '#ffffff',
-        showConfirmButton: true,
-        confirmButtonText: 'Tutup',
-        confirmButtonColor: '#6366f1',
-        buttonsStyling: true,
-        width: '450px',
-        customClass: {
-            popup: 'premium-swal-popup',
-            title: 'premium-swal-title'
+                background: '#1e2130',
+                color: '#ffffff',
+                showConfirmButton: true,
+                confirmButtonText: 'Tutup',
+                confirmButtonColor: '#6366f1',
+                buttonsStyling: true,
+                width: '450px',
+                customClass: {
+                    popup: 'premium-swal-popup',
+                    title: 'premium-swal-title'
+                }
+            });
         }
-    });
-}
 
-function closeOrderWizard() {
-    document.getElementById('wizardBackdrop').classList.remove('show');
-    document.getElementById('wizardModal').classList.remove('show');
-    setTimeout(() => {
-        document.getElementById('orderWizard').classList.add('hidden');
-        resetWizard();
-    }, 300);
-}
+        function closeOrderWizard() {
+            document.getElementById('wizardBackdrop').classList.remove('show');
+            document.getElementById('wizardModal').classList.remove('show');
+            setTimeout(() => {
+                document.getElementById('orderWizard').classList.add('hidden');
+                resetWizard();
+            }, 300);
+        }
 
-function nextStep(n) {
-    const steps = document.getElementsByClassName('wizard-step');
+        function nextStep(n) {
+            const steps = document.getElementsByClassName('wizard-step');
 
-    // Validation
-    if (n === 1) {
-        if (currentStep === 2) {
-            const name = document.getElementById('custName').value.trim();
-            const phone = document.getElementById('custPhone').value.trim();
-            if (!name || !phone) {
-                alert('Mohon isi Nama dan Nomor WhatsApp Anda, Bro!');
+            // Validation
+            if (n === 1) {
+                if (currentStep === 2) {
+                    const name = document.getElementById('custName').value.trim();
+                    const phone = document.getElementById('custPhone').value.trim();
+                    if (!name || !phone) {
+                        alert('Mohon isi Nama dan Nomor WhatsApp Anda, Bro!');
+                        return;
+                    }
+                }
+                if (currentStep === 3) {
+                    const date = document.getElementById('pickupDate').value;
+                    const address = document.getElementById('custAddress').value.trim();
+                    if (!date || !address) {
+                        alert('Pilih tanggal jemput dan isi alamatnya ya!');
+                        return;
+                    }
+                }
+            }
+
+            // LOGIKA SIMPAN DATA (Jika di Step 4 dan klik 'Konfirmasi')
+            if (currentStep === 4 && n === 1) {
+                simpanKeDatabase();
                 return;
             }
-        }
-        if (currentStep === 3) {
-            const date = document.getElementById('pickupDate').value;
-            const address = document.getElementById('custAddress').value.trim();
-            if (!date || !address) {
-                alert('Pilih tanggal jemput dan isi alamatnya ya!');
-                return;
+
+            steps[currentStep - 1].classList.add('hidden');
+            currentStep += n;
+
+            // Update Summary saat masuk ke Step 4
+            if (currentStep === 4) {
+                updateSummary();
             }
+
+            steps[currentStep - 1].classList.remove('hidden');
+            document.getElementById('currentStepText').innerText = currentStep;
+            document.getElementById('prevBtn').classList.toggle('invisible', currentStep === 1);
+            document.getElementById('nextBtn').innerText = currentStep === 4 ? 'Konfirmasi' : 'Lanjut';
         }
-    }
 
-    // LOGIKA SIMPAN DATA (Jika di Step 4 dan klik 'Konfirmasi')
-    if (currentStep === 4 && n === 1) {
-        simpanKeDatabase();
-        return;
-    }
+        function updateSummary() {
+            let serviceName = '';
+            let unitPrice = 0;
 
-    steps[currentStep - 1].classList.add('hidden');
-    currentStep += n;
+            if (document.getElementById('sv_kiloan').checked) {
+                serviceName = 'Cuci Kiloan';
+                unitPrice = PRICES.kiloan;
+            } else if (document.getElementById('sv_premium').checked) {
+                serviceName = 'Satuan Premium';
+                unitPrice = PRICES.satuan;
+            } else if (document.getElementById('sv_shoes').checked) {
+                serviceName = 'Sepatu & Tas';
+                unitPrice = PRICES.sepatu;
+            }
 
-    // Update Summary saat masuk ke Step 4
-    if (currentStep === 4) {
-        updateSummary();
-    }
+            const qty = 1;
+            const totalVal = unitPrice;
 
-    steps[currentStep - 1].classList.remove('hidden');
-    document.getElementById('currentStepText').innerText = currentStep;
-    document.getElementById('prevBtn').classList.toggle('invisible', currentStep === 1);
-    document.getElementById('nextBtn').innerText = currentStep === 4 ? 'Konfirmasi' : 'Lanjut';
-}
+            document.getElementById('summaryName').innerText = document.getElementById('custName').value;
+            document.getElementById('summaryPhone').innerText = document.getElementById('custPhone').value;
+            document.getElementById('summaryService').innerText = serviceName;
+            document.getElementById('summaryQty').innerText = serviceName === 'Cuci Kiloan' ? 'Estimasi Kg' : '1 Pcs';
+            document.getElementById('summaryTotal').innerText = 'Rp ' + totalVal.toLocaleString('id-ID');
+            document.getElementById('summaryAddress').innerText = document.getElementById('custAddress').value;
+        }
 
-function updateSummary() {
-    let serviceName = '';
-    let unitPrice = 0;
+        async function simpanKeDatabase() {
+            const nextBtn = document.getElementById('nextBtn');
+            nextBtn.innerText = 'Memproses...';
+            nextBtn.disabled = true;
 
-    if (document.getElementById('sv_kiloan').checked) {
-        serviceName = 'Cuci Kiloan';
-        unitPrice = PRICES.kiloan;
-    } else if (document.getElementById('sv_premium').checked) {
-        serviceName = 'Satuan Premium';
-        unitPrice = PRICES.satuan;
-    } else if (document.getElementById('sv_shoes').checked) {
-        serviceName = 'Sepatu & Tas';
-        unitPrice = PRICES.sepatu;
-    }
+            const orderId = 'ORD' + Math.floor(Math.random() * 1000000);
+            const customerName = document.getElementById('custName').value;
+            const phone = document.getElementById('custPhone').value;
+            const serviceName = document.getElementById('summaryService').innerText;
+            const weightQty = document.getElementById('summaryQty').innerText;
+            const totalPrice = 'Menunggu';
+            const pickupDate = document.getElementById('pickupDate').value;
+            const pickupTime = document.getElementById('pickupTime').value;
 
-    const qty = 1;
-    const totalVal = unitPrice;
+            const village = document.getElementById('custVillage').value;
+            const address = village ? `[DESA: ${village}] ${document.getElementById('custAddress').value}` : document.getElementById('custAddress').value;
 
-    document.getElementById('summaryName').innerText = document.getElementById('custName').value;
-    document.getElementById('summaryPhone').innerText = document.getElementById('custPhone').value;
-    document.getElementById('summaryService').innerText = serviceName;
-    document.getElementById('summaryQty').innerText = serviceName === 'Cuci Kiloan' ? 'Estimasi Kg' : '1 Pcs';
-    document.getElementById('summaryTotal').innerText = 'Rp ' + totalVal.toLocaleString('id-ID');
-    document.getElementById('summaryAddress').innerText = document.getElementById('custAddress').value;
-}
+            try {
+                const { error } = await supabase
+                    .from('orders')
+                    .insert([
+                        {
+                            order_id: orderId,
+                            customer_name: customerName,
+                            phone: phone,
+                            service_name: serviceName,
+                            weight_qty: weightQty,
+                            total_price: totalPrice,
+                            pickup_date: pickupDate,
+                            pickup_time: pickupTime,
+                            address: address,
+                            status: 'Menunggu Penjemputan'
+                        }
+                    ]);
 
-function simpanKeDatabase() {
-    const nextBtn = document.getElementById('nextBtn');
-    nextBtn.innerText = 'Memproses...';
-    nextBtn.disabled = true;
+                if (error) throw error;
 
-    const formData = new URLSearchParams();
-    formData.append('customer_name', document.getElementById('custName').value);
-    formData.append('phone', document.getElementById('custPhone').value);
-    formData.append('service_name', document.getElementById('summaryService').innerText);
-    formData.append('weight_qty', document.getElementById('summaryQty').innerText);
-    formData.append('total_price', 'Menunggu');
-    formData.append('pickup_date', document.getElementById('pickupDate').value);
-    formData.append('pickup_time', document.getElementById('pickupTime').value);
-    
-    const village = document.getElementById('custVillage').value;
-    const fullAddress = village ? `[DESA: ${village}] ${document.getElementById('custAddress').value}` : document.getElementById('custAddress').value;
-    formData.append('address', fullAddress);
-
-    fetch('proses_konfirmasi.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: formData.toString()
-    })
-        .then(res => res.json())
-        .then(data => {
-            if (data.status === 'success') {
                 alert('Mantap! Pesanan LuvLaundry berhasil disimpan. Tim kami akan segera meluncur!');
                 closeOrderWizard();
                 loadOrderHistory();
                 if (switchTab) switchTab('history');
-            } else {
-                alert('Waduh, gagal simpan: ' + data.msg);
+            } catch (err) {
+                console.error(err);
+                alert('Waduh, gagal simpan: ' + err.message);
                 nextBtn.disabled = false;
                 nextBtn.innerText = 'Konfirmasi';
             }
-        })
-        .catch(err => {
-            console.error(err);
-            alert('Koneksi bermasalah, Bro.');
-            nextBtn.disabled = false;
-            nextBtn.innerText = 'Konfirmasi';
-        });
-}
+        }
 
-function resetWizard() {
-    const steps = document.getElementsByClassName('wizard-step');
-    for (let step of steps) step.classList.add('hidden');
-    steps[0].classList.remove('hidden');
-    currentStep = 1;
-    document.getElementById('currentStepText').innerText = '1';
-    document.getElementById('nextBtn').innerText = 'Lanjut';
-}
+        function resetWizard() {
+            const steps = document.getElementsByClassName('wizard-step');
+            for (let step of steps) step.classList.add('hidden');
+            steps[0].classList.remove('hidden');
+            currentStep = 1;
+            document.getElementById('currentStepText').innerText = '1';
+            document.getElementById('nextBtn').innerText = 'Lanjut';
+        }
 
-function getLocation() {
-    const status = document.getElementById('locationStatus');
-    const addressInput = document.getElementById('custAddress');
-    
-    if (!navigator.geolocation) {
-        status.innerText = "Geolocation tidak didukung browser Anda.";
-        return;
-    }
+        function getLocation() {
+            const status = document.getElementById('locationStatus');
+            const addressInput = document.getElementById('custAddress');
 
-    status.innerText = "Mencari lokasi...";
-    
-    navigator.geolocation.getCurrentPosition(
-        (position) => {
-            const lat = position.coords.latitude;
-            const lng = position.coords.longitude;
-            const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
-            
-            // Append or replace? Let's append if there's content, or just set if empty
-            if (addressInput.value.trim()) {
-                addressInput.value += "\n\n📍 Lokasi Maps: " + mapsUrl;
-            } else {
-                addressInput.value = "📍 Lokasi Maps: " + mapsUrl;
+            if (!navigator.geolocation) {
+                status.innerText = "Geolocation tidak didukung browser Anda.";
+                return;
             }
-            
-            status.innerText = "Lokasi ditambahkan!";
-            status.classList.add('text-green-500');
-            setTimeout(() => { status.innerText = ""; status.classList.remove('text-green-500'); }, 3000);
-        },
-        (error) => {
-            console.error(error);
-            status.innerText = "Gagal mengambil lokasi.";
-            status.classList.add('text-red-500');
-            setTimeout(() => { status.innerText = ""; status.classList.remove('text-red-500'); }, 3000);
+
+            status.innerText = "Mencari lokasi...";
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+                    const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+
+                    // Append or replace? Let's append if there's content, or just set if empty
+                    if (addressInput.value.trim()) {
+                        addressInput.value += "\n\n📍 Lokasi Maps: " + mapsUrl;
+                    } else {
+                        addressInput.value = "📍 Lokasi Maps: " + mapsUrl;
+                    }
+
+                    status.innerText = "Lokasi ditambahkan!";
+                    status.classList.add('text-green-500');
+                    setTimeout(() => { status.innerText = ""; status.classList.remove('text-green-500'); }, 3000);
+                },
+                (error) => {
+                    console.error(error);
+                    status.innerText = "Gagal mengambil lokasi.";
+                    status.classList.add('text-red-500');
+                    setTimeout(() => { status.innerText = ""; status.classList.remove('text-red-500'); }, 3000);
+                }
+            );
         }
-    );
-}
 
-// --- Pricing Logic (Optimized) ---
-const PRICES = { kiloan: 15000, satuan: 35000, sepatu: 50000 };
+        // --- Pricing Logic (Optimized) ---
+        const PRICES = { kiloan: 15000, satuan: 35000, sepatu: 50000 };
 
-function updateQty(type, change) {
-    const input = document.getElementById(`${type}Qty`);
-    if (!input) return;
+        function updateQty(type, change) {
+            const input = document.getElementById(`${type}Qty`);
+            if (!input) return;
 
-    let qty = (parseInt(input.value) || 1) + change;
-    if (qty < 1) qty = 1;
-    input.value = qty;
+            let qty = (parseInt(input.value) || 1) + change;
+            if (qty < 1) qty = 1;
+            input.value = qty;
 
-    const totalDisplay = document.getElementById(`${type}Total`);
-    if (totalDisplay) {
-        totalDisplay.innerText = 'Rp ' + (qty * PRICES[type]).toLocaleString('id-ID');
-    }
-}
-
-// Wrappers for HTML callbacks
-function updateKiloanQty(change) { updateQty('kiloan', change); }
-function updateSatuanQty(change) { updateQty('satuan', change); }
-function updateSepatuQty(change) { updateQty('sepatu', change); }
-
-function updateKiloanTotal() { updateQty('kiloan', 0); }
-function updateSatuanTotal() { updateQty('satuan', 0); }
-function updateSepatuTotal() { updateQty('sepatu', 0); }
-
-let statTimers = {};
-
-function animateValue(id, start, end, duration, suffix) {
-    const obj = document.getElementById(id);
-    if (!obj) return;
-    
-    // Bersihkan timer lama jika ada untuk ID ini
-    if (statTimers[id]) clearInterval(statTimers[id]);
-
-    if (start === end) {
-        obj.innerHTML = `${end.toLocaleString()} <span class="text-xs text-slate-400 font-normal">${suffix}</span>`;
-        return;
-    }
-    
-    const range = end - start;
-    let current = start;
-    const increment = end > start ? 1 : -1;
-    const stepTime = Math.max(Math.abs(Math.floor(duration / (range || 1))), 10);
-    
-    statTimers[id] = setInterval(() => {
-        current += increment;
-        obj.innerHTML = `${current.toLocaleString()} <span class="text-xs text-slate-400 font-normal">${suffix}</span>`;
-        
-        // Cek apakah sudah sampai atau melewati target
-        if ((increment > 0 && current >= end) || (increment < 0 && current <= end)) {
-            obj.innerHTML = `${end.toLocaleString()} <span class="text-xs text-slate-400 font-normal">${suffix}</span>`;
-            clearInterval(statTimers[id]);
+            const totalDisplay = document.getElementById(`${type}Total`);
+            if (totalDisplay) {
+                totalDisplay.innerText = 'Rp ' + (qty * PRICES[type]).toLocaleString('id-ID');
+            }
         }
-    }, stepTime);
-}
 
-function loadDashboardStats() {
-    const timestamp = new Date().getTime();
-    fetch(`get_stats.php?_t=${timestamp}`)
-        .then(res => res.json())
-        .then(data => {
-            if (data.status === 'success') {
+        // Wrappers for HTML callbacks
+        function updateKiloanQty(change) { updateQty('kiloan', change); }
+        function updateSatuanQty(change) { updateQty('satuan', change); }
+        function updateSepatuQty(change) { updateQty('sepatu', change); }
+
+        function updateKiloanTotal() { updateQty('kiloan', 0); }
+        function updateSatuanTotal() { updateQty('satuan', 0); }
+        function updateSepatuTotal() { updateQty('sepatu', 0); }
+
+        let statTimers = {};
+
+        function animateValue(id, start, end, duration, suffix) {
+            const obj = document.getElementById(id);
+            if (!obj) return;
+
+            // Bersihkan timer lama jika ada untuk ID ini
+            if (statTimers[id]) clearInterval(statTimers[id]);
+
+            if (start === end) {
+                obj.innerHTML = `${end.toLocaleString()} <span class="text-xs text-slate-400 font-normal">${suffix}</span>`;
+                return;
+            }
+
+            const range = end - start;
+            let current = start;
+            const increment = end > start ? 1 : -1;
+            const stepTime = Math.max(Math.abs(Math.floor(duration / (range || 1))), 10);
+
+            statTimers[id] = setInterval(() => {
+                current += increment;
+                obj.innerHTML = `${current.toLocaleString()} <span class="text-xs text-slate-400 font-normal">${suffix}</span>`;
+
+                // Cek apakah sudah sampai atau melewati target
+                if ((increment > 0 && current >= end) || (increment < 0 && current <= end)) {
+                    obj.innerHTML = `${end.toLocaleString()} <span class="text-xs text-slate-400 font-normal">${suffix}</span>`;
+                    clearInterval(statTimers[id]);
+                }
+            }, stepTime);
+        }
+
+        async function loadDashboardStats() {
+            try {
+                // Total orders
+                const { count: total_orders, error: errorOrders } = await supabase
+                    .from('orders')
+                    .select('*', { count: 'exact', head: true });
+
+                if (errorOrders) throw errorOrders;
+
+                // Total customers (unique by phone)
+                const { data: phonesData, error: errorPhones } = await supabase
+                    .from('orders')
+                    .select('phone');
+
+                if (errorPhones) throw errorPhones;
+
+                const uniqueCustomers = new Set(phonesData.map(o => o.phone)).size;
+
                 const custEl = document.getElementById('stat-total-customers');
                 const orderEl = document.getElementById('stat-total-orders');
-                
+
                 const currentCust = parseInt(custEl?.innerText.replace(/[^0-9]/g, '')) || 0;
                 const currentOrder = parseInt(orderEl?.innerText.replace(/[^0-9]/g, '')) || 0;
 
-                animateValue('stat-total-customers', currentCust, data.total_customers, 1000, 'Orang');
-                animateValue('stat-total-orders', currentOrder, data.total_orders, 1000, 'Pesanan');
+                animateValue('stat-total-customers', currentCust, uniqueCustomers, 1000, 'Orang');
+                animateValue('stat-total-orders', currentOrder, total_orders || 0, 1000, 'Pesanan');
+            } catch (err) {
+                console.error('Error fetching stats:', err);
             }
-        })
-        .catch(err => console.error('Error fetching stats:', err));
-}
+        }
 
-// Tambahkan pemanggilan di init atau switchTab
-function loadOrderHistory() {
-    loadDashboardStats(); // Update stats as well
-    const tableBody = document.getElementById('historyTableBody');
-    const cardsContainer = document.getElementById('historyCards');
-    if (!tableBody || !cardsContainer) return;
+        // Tambahkan pemanggilan di init atau switchTab
+        async function loadOrderHistory() {
+            loadDashboardStats(); // Update stats as well
+            const tableBody = document.getElementById('historyTableBody');
+            const cardsContainer = document.getElementById('historyCards');
+            if (!tableBody || !cardsContainer) return;
 
-    // Tambahkan cache-buster agar data selalu fresh (Penting untuk hosting)
-    const timestamp = new Date().getTime();
-    fetch(`get_orders.php?_t=${timestamp}`)
-        .then(res => res.json())
-        .then(data => {
-            if (data.status === 'success') {
+            try {
+                // Fetch from Supabase
+                const { data: orders, error } = await supabase
+                    .from('orders')
+                    .select('*')
+                    .order('order_date', { ascending: false });
+
+                if (error) throw error;
+
                 tableBody.innerHTML = '';
                 cardsContainer.innerHTML = '';
 
@@ -661,14 +707,17 @@ function loadOrderHistory() {
                     if (thAksi) thAksi.classList.remove('hidden');
                 }
 
-                if (data.data.length === 0) {
+                if (orders.length === 0) {
                     const emptyMsg = `<tr><td colspan="${isAdmin ? 7 : 6}" class="px-6 py-8 text-center text-slate-500">Belum ada riwayat pesanan.</td></tr>`;
                     tableBody.innerHTML = emptyMsg;
                     cardsContainer.innerHTML = '<div class="text-center py-10 text-slate-500">Belum ada riwayat pesanan.</div>';
                     return;
                 }
 
-                data.data.forEach(order => {
+                orders.forEach(order => {
+                    const d = new Date(order.order_date || order.created_at || new Date());
+                    order.formatted_date = d.toLocaleDateString('id-ID', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' WIB';
+
                     const s = (order.status || '').toUpperCase().trim();
                     let stLabel = order.status;
                     let stBadge = 'bg-slate-100 dark:bg-slate-500/20 text-slate-700 dark:text-slate-400 border border-slate-300 dark:border-slate-500/30';
@@ -704,7 +753,7 @@ function loadOrderHistory() {
                         stRow = 'bg-green-500/[0.03]';
                     }
 
-                    let statusDropdown = (isAdmin) ? 
+                    let statusDropdown = (isAdmin) ?
                         `<select onchange="updateOrderStatus('${order.order_id}', this.value, this)" class="w-fit outline-none px-2.5 py-1 md:px-3 md:py-1 text-[10px] md:text-xs font-bold uppercase rounded-full cursor-pointer transition-all whitespace-nowrap ${stBadge}">
                             <option value="Menunggu Penjemputan" style="color: #ef4444; background: #1e293b;" ${s.includes('MENUNGGU') ? 'selected' : ''}>Menunggu Penjemputan</option>
                             <option value="Dijemput" style="color: #f59e0b; background: #1e293b;" ${(s.includes('JEMPUT') && !s.includes('MENUNGGU')) ? 'selected' : ''}>Dijemput</option>
@@ -714,7 +763,7 @@ function loadOrderHistory() {
                             <option value="Siap Diantar" style="color: #3b82f6; background: #1e293b;" ${s.includes('ANTAR') ? 'selected' : ''}>Siap Diantar</option>
                             <option value="Selesai" style="color: #10b981; background: #1e293b;" ${s.includes('SELESAI') ? 'selected' : ''}>Selesai</option>
                         </select>`
-                        : 
+                        :
                         `<span class="px-2.5 py-1 md:px-3 md:py-1 ${stBadge} text-[10px] md:text-xs font-bold rounded-full uppercase whitespace-nowrap block text-center">${stLabel}</span>`;
 
                     // Table Row (Desktop)
@@ -733,14 +782,14 @@ function loadOrderHistory() {
                             <td class="px-6 py-4 text-sm">${order.formatted_date}</td>
                             <td class="px-6 py-4">${statusDropdown}</td>
                             <td class="px-6 py-4 text-right">
-                                ${isAdmin ? 
-                                    `<button onclick="editOrderPrice('${order.order_id}', '${order.total_price}')" class="font-bold text-sm transition flex flex-col items-end ${order.total_price === 'Menunggu' ? 'text-amber-500 hover:text-amber-600' : 'text-indigo-400 hover:text-indigo-600'}">
+                                ${isAdmin ?
+                            `<button onclick="editOrderPrice('${order.order_id}', '${order.total_price}')" class="font-bold text-sm transition flex flex-col items-end ${order.total_price === 'Menunggu' ? 'text-amber-500 hover:text-amber-600' : 'text-indigo-400 hover:text-indigo-600'}">
                                         <span>${order.total_price === 'Menunggu' ? 'Input Harga' : order.total_price}</span>
                                         <span class="text-[8px] font-normal text-slate-400 uppercase tracking-tighter italic">Klik untuk Edit</span>
-                                    </button>` 
-                                    : 
-                                    `<span class="font-bold text-sm ${order.total_price === 'Menunggu' ? 'text-amber-500 italic' : 'text-indigo-400'}">${order.total_price}</span>`
-                                }
+                                    </button>`
+                            :
+                            `<span class="font-bold text-sm ${order.total_price === 'Menunggu' ? 'text-amber-500 italic' : 'text-indigo-400'}">${order.total_price}</span>`
+                        }
                             </td>
                             ${isAdmin ? `<td class="px-6 py-4 text-center">
                                 <button onclick="deleteOrder('${order.order_id}')" class="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-lg transition" title="Hapus Pesanan">
@@ -779,297 +828,272 @@ function loadOrderHistory() {
                                 </div>
                                 <div class="text-right">
                                     <p class="text-[9px] font-bold text-slate-400 uppercase">Total</p>
-                                    ${isAdmin ? 
-                                        `<button onclick="editOrderPrice('${order.order_id}', '${order.total_price}')" class="font-bold text-sm ${order.total_price === 'Menunggu' ? 'text-amber-500' : 'text-indigo-600 dark:text-indigo-400'}">
+                                    ${isAdmin ?
+                            `<button onclick="editOrderPrice('${order.order_id}', '${order.total_price}')" class="font-bold text-sm ${order.total_price === 'Menunggu' ? 'text-amber-500' : 'text-indigo-600 dark:text-indigo-400'}">
                                             ${order.total_price === 'Menunggu' ? 'Input Harga' : order.total_price}
-                                        </button>` 
-                                        : 
-                                        `<p class="font-bold text-sm ${order.total_price === 'Menunggu' ? 'text-amber-500 italic' : 'text-indigo-600 dark:text-indigo-400'}">${order.total_price}</p>`
-                                    }
+                                        </button>`
+                            :
+                            `<p class="font-bold text-sm ${order.total_price === 'Menunggu' ? 'text-amber-500 italic' : 'text-indigo-600 dark:text-indigo-400'}">${order.total_price}</p>`
+                        }
                                 </div>
                             </div>
                         </div>
                     `;
                     cardsContainer.innerHTML += card;
                 });
-            }
-        })
-        .catch(err => console.error('Error loading history:', err));
-}
-
-function editOrderPrice(orderId, currentPrice) {
-    // Clean price string to just number for prompt
-    let numericPrice = currentPrice.replace(/[^0-9]/g, '');
-    if (currentPrice === 'Menunggu') numericPrice = '0';
-    
-    const newPrice = prompt(`Masukkan Total Harga baru untuk Pesanan #${orderId}:`, numericPrice);
-    
-    if (newPrice !== null && newPrice !== "") {
-        const formattedPrice = "Rp " + parseInt(newPrice).toLocaleString('id-ID');
-        
-        const formData = new URLSearchParams();
-        formData.append('order_id', orderId);
-        formData.append('total_price', formattedPrice);
-
-        fetch('update_harga.php', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: formData.toString()
-        })
-        .then(res => res.json())
-        .then(data => {
-            if (data.status === 'success') {
-                loadOrderHistory(); // Refresh
-            } else {
-                alert('Gagal update harga: ' + data.msg);
-            }
-        })
-        .catch(err => console.error('Error updating price:', err));
-    }
-}
-
-function deleteOrder(orderId) {
-    if (confirm(`Apakah Anda yakin ingin menghapus pesanan #${orderId}?`)) {
-        const formData = new URLSearchParams();
-        formData.append('order_id', orderId);
-
-        fetch('hapus_pesanan.php', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: formData.toString()
-        })
-        .then(res => res.json())
-        .then(data => {
-            if (data.status === 'success') {
-                loadOrderHistory(); // Refresh
-                loadDashboardStats(); // Update stats
-            } else {
-                alert('Gagal menghapus: ' + data.msg);
-            }
-        })
-        .catch(err => console.error('Error deleting order:', err));
-    }
-}
-
-function updateOrderStatus(orderId, newStatus, selectEl) {
-    if (localStorage.getItem('userRole') !== 'admin') {
-        alert('Akses Ditolak: Hanya Admin yang dapat mengubah status pesanan!');
-        return;
-    }
-
-    if (!selectEl) {
-        selectEl = window.event ? window.event.target : null;
-    }
-    
-    // Tampilkan konfirmasi SweetAlert2 sebelum update
-    Swal.fire({
-        title: 'Konfirmasi Perubahan',
-        text: `Apakah Anda yakin ingin mengubah status pesanan #${orderId} menjadi '${newStatus}'?`,
-        icon: 'question',
-        showCancelButton: true,
-        confirmButtonColor: '#6366f1',
-        cancelButtonColor: '#ef4444',
-        confirmButtonText: 'Ya, Ubah',
-        cancelButtonText: 'Batal',
-        background: '#1e2130',
-        color: '#ffffff',
-        customClass: {
-            popup: 'premium-swal-popup',
-            title: 'premium-swal-title'
-        }
-    }).then((result) => {
-        if (result.isConfirmed) {
-            // Perubahan warna instan (UX lebih mantap)
-            const s = newStatus.toUpperCase();
-            let newClass = 'bg-slate-100 dark:bg-slate-500/20 text-slate-700 dark:text-slate-400 border border-slate-300 dark:border-slate-500/30';
-            
-            if (s.includes('MENUNGGU')) newClass = 'bg-red-50 dark:bg-red-500/20 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-500/30';
-            else if (s.includes('JEMPUT')) newClass = 'bg-amber-50 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-500/30';
-            else if (s.includes('CEK') || s.includes('TIMBANG')) newClass = 'bg-purple-50 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 border border-purple-200 dark:border-purple-500/30';
-            else if (s.includes('CUCI') || s.includes('PROSES')) newClass = 'bg-indigo-50 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/30';
-            else if (s.includes('SETRIKA') || s.includes('PACKING')) newClass = 'bg-pink-50 dark:bg-pink-500/20 text-pink-600 dark:text-pink-400 border border-pink-200 dark:border-pink-500/30';
-            else if (s.includes('ANTAR')) newClass = 'bg-blue-50 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-500/30';
-            else if (s.includes('SELESAI')) newClass = 'bg-green-50 dark:bg-green-500/20 text-green-600 dark:text-green-400 border border-green-200 dark:border-green-500/30';
-
-            selectEl.className = `w-fit outline-none px-2.5 py-1 md:px-3 md:py-1 text-[10px] md:text-xs font-bold uppercase rounded-full cursor-pointer transition-all whitespace-nowrap ${newClass}`;
-
-            const formData = new FormData();
-            formData.append('order_id', orderId);
-            formData.append('status', newStatus);
-
-            fetch('update_status.php', {
-                method: 'POST',
-                body: formData
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.status === 'success') {
-                    // Beri jeda lebih lama (1 detik) agar server benar-benar selesai menulis data
-                    setTimeout(() => {
-                        loadOrderHistory();
-                    }, 1000);
-                } else {
-                    Swal.fire('Gagal!', data.msg, 'error');
-                    loadOrderHistory(); // Revert visual if failed
-                }
-            })
-            .catch(err => {
-                console.error('Error updating status:', err);
-                loadOrderHistory();
             });
-        } else {
-            // Jika batal, muat ulang riwayat untuk mengembalikan pilihan dropdown ke status awal
-            loadOrderHistory();
+        } catch (err) {
+            console.error('Error loading history:', err);
         }
-    });
-}
+        }
 
+        async function editOrderPrice(orderId, currentPrice) {
+            // Clean price string to just number for prompt
+            let numericPrice = currentPrice.replace(/[^0-9]/g, '');
+            if (currentPrice === 'Menunggu') numericPrice = '0';
 
+            const newPrice = prompt(`Masukkan Total Harga baru untuk Pesanan #${orderId}:`, numericPrice);
 
-function updatePassword() {
-    const currentPassInput = document.getElementById('setting-current-password');
-    const newPassInput = document.getElementById('setting-new-password');
-    const confirmPassInput = document.getElementById('setting-confirm-password');
+            if (newPrice !== null && newPrice !== "") {
+                const formattedPrice = "Rp " + parseInt(newPrice).toLocaleString('id-ID');
 
-    if (!currentPassInput || !newPassInput || !confirmPassInput) return;
+                try {
+                    const { error } = await supabase.from('orders').update({ total_price: formattedPrice }).eq('order_id', orderId);
+                    if (error) throw error;
 
-    const currentPass = currentPassInput.value.trim();
-    const newPass = newPassInput.value.trim();
-    const confirmPass = confirmPassInput.value.trim();
+                    loadOrderHistory(); // Refresh
+                } catch (err) {
+                    console.error('Error updating price:', err);
+                    alert('Gagal update harga: ' + err.message);
+                }
+            }
+        }
 
-    const storedPassword = localStorage.getItem('adminPassword') || '130408';
+        async function deleteOrder(orderId) {
+            if (confirm(`Apakah Anda yakin ingin menghapus pesanan #${orderId}?`)) {
+                try {
+                    const { error } = await supabase.from('orders').delete().eq('order_id', orderId);
+                    if (error) throw error;
 
-    if (!currentPass || !newPass || !confirmPass) {
-        Swal.fire({
-            icon: 'error',
-            title: 'Gagal!',
-            text: 'Semua kolom password wajib diisi!',
-            background: '#1e2130',
-            color: '#ffffff'
-        });
-        return;
-    }
+                    loadOrderHistory(); // Refresh
+                    loadDashboardStats(); // Update stats
+                } catch (err) {
+                    console.error('Error deleting order:', err);
+                    alert('Gagal menghapus: ' + err.message);
+                }
+            }
+        }
 
-    if (currentPass !== storedPassword) {
-        Swal.fire({
-            icon: 'error',
-            title: 'Gagal!',
-            text: 'Password saat ini salah!',
-            background: '#1e2130',
-            color: '#ffffff'
-        });
-        return;
-    }
+        function updateOrderStatus(orderId, newStatus, selectEl) {
+            if (localStorage.getItem('userRole') !== 'admin') {
+                alert('Akses Ditolak: Hanya Admin yang dapat mengubah status pesanan!');
+                return;
+            }
 
-    if (newPass.length < 6) {
-        Swal.fire({
-            icon: 'error',
-            title: 'Gagal!',
-            text: 'Password baru harus minimal 6 karakter!',
-            background: '#1e2130',
-            color: '#ffffff'
-        });
-        return;
-    }
+            if (!selectEl) {
+                selectEl = window.event ? window.event.target : null;
+            }
 
-    if (newPass !== confirmPass) {
-        Swal.fire({
-            icon: 'error',
-            title: 'Gagal!',
-            text: 'Konfirmasi password baru tidak cocok!',
-            background: '#1e2130',
-            color: '#ffffff'
-        });
-        return;
-    }
-
-    Swal.fire({
-        title: 'Konfirmasi Perubahan',
-        text: "Anda akan otomatis logout setelah password berhasil diubah.",
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#6366f1',
-        cancelButtonColor: '#94a3b8',
-        confirmButtonText: 'Ya, Update Sekarang',
-        cancelButtonText: 'Batal',
-        background: '#1e2130',
-        color: '#ffffff'
-    }).then((result) => {
-        if (result.isConfirmed) {
-            localStorage.setItem('adminPassword', newPass);
+            // Tampilkan konfirmasi SweetAlert2 sebelum update
             Swal.fire({
-                icon: 'success',
-                title: 'Password Berhasil Diubah',
-                text: 'Silakan login kembali dengan password baru Anda.',
-                timer: 3000,
-                showConfirmButton: false,
+                title: 'Konfirmasi Perubahan',
+                text: `Apakah Anda yakin ingin mengubah status pesanan #${orderId} menjadi '${newStatus}'?`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#6366f1',
+                cancelButtonColor: '#ef4444',
+                confirmButtonText: 'Ya, Ubah',
+                cancelButtonText: 'Batal',
+                background: '#1e2130',
+                color: '#ffffff',
+                customClass: {
+                    popup: 'premium-swal-popup',
+                    title: 'premium-swal-title'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Perubahan warna instan (UX lebih mantap)
+                    const s = newStatus.toUpperCase();
+                    let newClass = 'bg-slate-100 dark:bg-slate-500/20 text-slate-700 dark:text-slate-400 border border-slate-300 dark:border-slate-500/30';
+
+                    if (s.includes('MENUNGGU')) newClass = 'bg-red-50 dark:bg-red-500/20 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-500/30';
+                    else if (s.includes('JEMPUT')) newClass = 'bg-amber-50 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-500/30';
+                    else if (s.includes('CEK') || s.includes('TIMBANG')) newClass = 'bg-purple-50 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 border border-purple-200 dark:border-purple-500/30';
+                    else if (s.includes('CUCI') || s.includes('PROSES')) newClass = 'bg-indigo-50 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/30';
+                    else if (s.includes('SETRIKA') || s.includes('PACKING')) newClass = 'bg-pink-50 dark:bg-pink-500/20 text-pink-600 dark:text-pink-400 border border-pink-200 dark:border-pink-500/30';
+                    else if (s.includes('ANTAR')) newClass = 'bg-blue-50 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-500/30';
+                    else if (s.includes('SELESAI')) newClass = 'bg-green-50 dark:bg-green-500/20 text-green-600 dark:text-green-400 border border-green-200 dark:border-green-500/30';
+
+                    selectEl.className = `w-fit outline-none px-2.5 py-1 md:px-3 md:py-1 text-[10px] md:text-xs font-bold uppercase rounded-full cursor-pointer transition-all whitespace-nowrap ${newClass}`;
+
+                    try {
+                        const { error } = await supabase.from('orders').update({ status: newStatus }).eq('order_id', orderId);
+                        if (error) throw error;
+
+                        // Beri jeda agar animasi selesai
+                        setTimeout(() => {
+                            loadOrderHistory();
+                        }, 1000);
+                    } catch (err) {
+                        console.error('Error updating status:', err);
+                        Swal.fire('Gagal!', err.message, 'error');
+                        loadOrderHistory();
+                    }
+                } else {
+                    // Jika batal, muat ulang riwayat untuk mengembalikan pilihan dropdown ke status awal
+                    loadOrderHistory();
+                }
+            });
+        }
+
+
+
+        function updatePassword() {
+            const currentPassInput = document.getElementById('setting-current-password');
+            const newPassInput = document.getElementById('setting-new-password');
+            const confirmPassInput = document.getElementById('setting-confirm-password');
+
+            if (!currentPassInput || !newPassInput || !confirmPassInput) return;
+
+            const currentPass = currentPassInput.value.trim();
+            const newPass = newPassInput.value.trim();
+            const confirmPass = confirmPassInput.value.trim();
+
+            const storedPassword = localStorage.getItem('adminPassword') || '130408';
+
+            if (!currentPass || !newPass || !confirmPass) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Gagal!',
+                    text: 'Semua kolom password wajib diisi!',
+                    background: '#1e2130',
+                    color: '#ffffff'
+                });
+                return;
+            }
+
+            if (currentPass !== storedPassword) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Gagal!',
+                    text: 'Password saat ini salah!',
+                    background: '#1e2130',
+                    color: '#ffffff'
+                });
+                return;
+            }
+
+            if (newPass.length < 6) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Gagal!',
+                    text: 'Password baru harus minimal 6 karakter!',
+                    background: '#1e2130',
+                    color: '#ffffff'
+                });
+                return;
+            }
+
+            if (newPass !== confirmPass) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Gagal!',
+                    text: 'Konfirmasi password baru tidak cocok!',
+                    background: '#1e2130',
+                    color: '#ffffff'
+                });
+                return;
+            }
+
+            Swal.fire({
+                title: 'Konfirmasi Perubahan',
+                text: "Anda akan otomatis logout setelah password berhasil diubah.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#6366f1',
+                cancelButtonColor: '#94a3b8',
+                confirmButtonText: 'Ya, Update Sekarang',
+                cancelButtonText: 'Batal',
                 background: '#1e2130',
                 color: '#ffffff'
-            }).then(() => {
-                // Clear login state and redirect
-                localStorage.removeItem('userRole');
-                localStorage.removeItem('userName');
-                window.location.href = 'landing.html';
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    localStorage.setItem('adminPassword', newPass);
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Password Berhasil Diubah',
+                        text: 'Silakan login kembali dengan password baru Anda.',
+                        timer: 3000,
+                        showConfirmButton: false,
+                        background: '#1e2130',
+                        color: '#ffffff'
+                    }).then(() => {
+                        // Clear login state and redirect
+                        localStorage.removeItem('userRole');
+                        localStorage.removeItem('userName');
+                        window.location.href = 'landing.html';
+                    });
+                }
             });
         }
-    });
-}
 
 
-function filterHistoryTable() {
-    const input = document.getElementById("searchCustomer");
-    const filter = input.value.toLowerCase();
-    
-    // Filter Desktop Table
-    const tableBody = document.getElementById("historyTableBody");
-    if (tableBody) {
-        const tr = tableBody.getElementsByTagName("tr");
-        for (let i = 0; i < tr.length; i++) {
-            const td = tr[i].getElementsByTagName("td")[1]; // Kolom ke-2: Pelanggan
-            if (td) {
-                const txtValue = td.textContent || td.innerText;
-                if (txtValue.toLowerCase().indexOf(filter) > -1) {
-                    tr[i].style.display = "";
-                } else {
-                    tr[i].style.display = "none";
+        function filterHistoryTable() {
+            const input = document.getElementById("searchCustomer");
+            const filter = input.value.toLowerCase();
+
+            // Filter Desktop Table
+            const tableBody = document.getElementById("historyTableBody");
+            if (tableBody) {
+                const tr = tableBody.getElementsByTagName("tr");
+                for (let i = 0; i < tr.length; i++) {
+                    const td = tr[i].getElementsByTagName("td")[1]; // Kolom ke-2: Pelanggan
+                    if (td) {
+                        const txtValue = td.textContent || td.innerText;
+                        if (txtValue.toLowerCase().indexOf(filter) > -1) {
+                            tr[i].style.display = "";
+                        } else {
+                            tr[i].style.display = "none";
+                        }
+                    }
+                }
+            }
+
+            // Filter Mobile Cards
+            const cardsContainer = document.getElementById("historyCards");
+            if (cardsContainer) {
+                const cards = cardsContainer.children;
+                for (let i = 0; i < cards.length; i++) {
+                    const pTag = cards[i].querySelector("p.text-xs.font-semibold");
+                    if (pTag) {
+                        const txtValue = pTag.textContent || pTag.innerText;
+                        if (txtValue.toLowerCase().indexOf(filter) > -1) {
+                            cards[i].style.display = "";
+                        } else {
+                            cards[i].style.display = "none";
+                        }
+                    }
                 }
             }
         }
-    }
-    
-    // Filter Mobile Cards
-    const cardsContainer = document.getElementById("historyCards");
-    if (cardsContainer) {
-        const cards = cardsContainer.children;
-        for (let i = 0; i < cards.length; i++) {
-            const pTag = cards[i].querySelector("p.text-xs.font-semibold");
-            if (pTag) {
-                const txtValue = pTag.textContent || pTag.innerText;
-                if (txtValue.toLowerCase().indexOf(filter) > -1) {
-                    cards[i].style.display = "";
-                } else {
-                    cards[i].style.display = "none";
-                }
-            }
-        }
-    }
-}
 
-// Inisialisasi
-window.onload = () => {
-    initTheme();
-    initSPA();
-    loadOrderHistory();
-};
-</script>
+        // Inisialisasi
+        window.onload = () => {
+            initTheme();
+            initSPA();
+            loadOrderHistory();
+        };
+    </script>
 </head>
 
 <body
     class="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors duration-300 overflow-x-hidden">
 
     <!-- Trap to absorb browser autofill -->
-    <input type="text" name="prevent_autofill_username" style="position: absolute; top: -9999px; left: -9999px;" value="" autocomplete="off" />
-    <input type="password" name="prevent_autofill_password" style="position: absolute; top: -9999px; left: -9999px;" value="" autocomplete="off" />
+    <input type="text" name="prevent_autofill_username" style="position: absolute; top: -9999px; left: -9999px;"
+        value="" autocomplete="off" />
+    <input type="password" name="prevent_autofill_password" style="position: absolute; top: -9999px; left: -9999px;"
+        value="" autocomplete="off" />
 
     <div class="flex min-h-screen">
         <!-- Mobile Sidebar Backdrop -->
@@ -1111,8 +1135,8 @@ window.onload = () => {
                 <div class="p-4 border-t border-slate-100 dark:border-slate-700">
                     <div
                         class="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition">
-                        <img id="sidebarUserAvatar" class="h-9 w-9 rounded-full" src="https://placehold.co/100x100/4f46e5/ffffff?text=BU"
-                            alt="User">
+                        <img id="sidebarUserAvatar" class="h-9 w-9 rounded-full"
+                            src="https://placehold.co/100x100/4f46e5/ffffff?text=BU" alt="User">
                         <div class="flex-1 min-w-0">
                             <p id="sidebarUserName" class="text-sm font-semibold truncate">Admin
                             </p>
@@ -1217,8 +1241,10 @@ window.onload = () => {
                             <p class="text-slate-500">Pantau semua transaksi dan status cucian Anda di sini.</p>
                         </div>
                         <div class="relative w-full sm:w-72">
-                            <i class="ph ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
-                            <input type="search" id="searchCustomer" onkeyup="filterHistoryTable()" autocomplete="off" name="search_customer_name" placeholder="Cari nama pelanggan..."
+                            <i
+                                class="ph ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+                            <input type="search" id="searchCustomer" onkeyup="filterHistoryTable()" autocomplete="off"
+                                name="search_customer_name" placeholder="Cari nama pelanggan..."
                                 class="w-full pl-11 pr-4 py-3 bg-slate-50 dark:bg-[#1e1e2f] border border-slate-200 dark:border-slate-700/50 rounded-xl text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all shadow-sm">
                         </div>
                     </div>
@@ -1308,14 +1334,16 @@ window.onload = () => {
                             class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-100 dark:border-slate-700 relative overflow-hidden">
                             <div class="absolute top-4 right-4">
                                 <span
-                                    class="bg-indigo-600 text-white text-[8px] font-bold px-2 py-1 rounded-full uppercase tracking-widest shadow-lg shadow-indigo-600/20">Best Seller</span>
+                                    class="bg-indigo-600 text-white text-[8px] font-bold px-2 py-1 rounded-full uppercase tracking-widest shadow-lg shadow-indigo-600/20">Best
+                                    Seller</span>
                             </div>
                             <div
                                 class="w-12 h-12 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 rounded-2xl flex items-center justify-center mb-6">
                                 <i class="ph ph-t-shirt text-2xl"></i>
                             </div>
                             <h4 class="font-bold text-lg mb-2">Satuan Premium</h4>
-                            <p class="text-slate-500 text-sm mb-4">Penanganan khusus jas, gaun, dan bahan premium lainnya.</p>
+                            <p class="text-slate-500 text-sm mb-4">Penanganan khusus jas, gaun, dan bahan premium
+                                lainnya.</p>
 
                             <div
                                 class="flex items-end justify-between border-t border-slate-100 dark:border-slate-700 pt-4 mt-auto">
@@ -1371,22 +1399,27 @@ window.onload = () => {
 
 
                         <!-- Security Section -->
-                        <div id="section-security" class="bg-white dark:bg-slate-800 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden">
+                        <div id="section-security"
+                            class="bg-white dark:bg-slate-800 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden">
                             <div class="p-6 sm:p-8">
                                 <div class="flex items-center gap-3 mb-6">
-                                    <div class="w-10 h-10 bg-red-50 dark:bg-red-900/20 rounded-xl flex items-center justify-center text-red-500">
+                                    <div
+                                        class="w-10 h-10 bg-red-50 dark:bg-red-900/20 rounded-xl flex items-center justify-center text-red-500">
                                         <i class="ph ph-lock-key text-2xl"></i>
                                     </div>
                                     <h4 class="text-xl font-bold">Keamanan Password</h4>
                                 </div>
 
                                 <!-- Alert Box -->
-                                <div class="bg-orange-50 dark:bg-orange-900/20 border border-orange-100 dark:border-orange-800/30 rounded-2xl p-4 flex gap-4 mb-8">
-                                    <div class="w-10 h-10 bg-orange-100 dark:bg-orange-800/40 rounded-full flex items-center justify-center text-orange-600 flex-shrink-0">
+                                <div
+                                    class="bg-orange-50 dark:bg-orange-900/20 border border-orange-100 dark:border-orange-800/30 rounded-2xl p-4 flex gap-4 mb-8">
+                                    <div
+                                        class="w-10 h-10 bg-orange-100 dark:bg-orange-800/40 rounded-full flex items-center justify-center text-orange-600 flex-shrink-0">
                                         <i class="ph ph-warning-circle text-xl"></i>
                                     </div>
                                     <div>
-                                        <p class="font-bold text-orange-800 dark:text-orange-400 text-sm mb-1">Perhatian</p>
+                                        <p class="font-bold text-orange-800 dark:text-orange-400 text-sm mb-1">Perhatian
+                                        </p>
                                         <p class="text-xs text-orange-700/80 dark:text-orange-300/80 leading-relaxed">
                                             Demi keamanan, sesi Anda akan berakhir setelah password berhasil diubah.
                                         </p>
@@ -1394,27 +1427,34 @@ window.onload = () => {
                                 </div>
 
                                 <div class="space-y-6">
-                                     <div>
-                                         <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2 block">Password Saat Ini</label>
-                                         <input type="password" id="setting-current-password" placeholder="••••••••" 
-                                             class="w-full p-4 bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-700 rounded-2xl focus:ring-2 focus:ring-indigo-600 transition">
-                                     </div>
-                                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                         <div>
-                                             <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2 block">Password Baru</label>
-                                             <input type="password" id="setting-new-password" placeholder="Min. 6 karakter" 
-                                                 class="w-full p-4 bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-700 rounded-2xl focus:ring-2 focus:ring-indigo-600 transition">
-                                         </div>
-                                         <div>
-                                             <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2 block">Konfirmasi Password</label>
-                                             <input type="password" id="setting-confirm-password" placeholder="••••••••" 
-                                                 class="w-full p-4 bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-700 rounded-2xl focus:ring-2 focus:ring-indigo-600 transition">
-                                         </div>
-                                     </div>
-                                 </div>
+                                    <div>
+                                        <label
+                                            class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2 block">Password
+                                            Saat Ini</label>
+                                        <input type="password" id="setting-current-password" placeholder="••••••••"
+                                            class="w-full p-4 bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-700 rounded-2xl focus:ring-2 focus:ring-indigo-600 transition">
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <label
+                                                class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2 block">Password
+                                                Baru</label>
+                                            <input type="password" id="setting-new-password"
+                                                placeholder="Min. 6 karakter"
+                                                class="w-full p-4 bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-700 rounded-2xl focus:ring-2 focus:ring-indigo-600 transition">
+                                        </div>
+                                        <div>
+                                            <label
+                                                class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2 block">Konfirmasi
+                                                Password</label>
+                                            <input type="password" id="setting-confirm-password" placeholder="••••••••"
+                                                class="w-full p-4 bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-700 rounded-2xl focus:ring-2 focus:ring-indigo-600 transition">
+                                        </div>
+                                    </div>
+                                </div>
 
                                 <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-700 flex justify-end">
-                                    <button onclick="updatePassword()" 
+                                    <button onclick="updatePassword()"
                                         class="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-6 py-3 rounded-xl font-bold transition-all shadow-lg shadow-slate-900/20">
                                         <i class="ph ph-shield-check"></i> Update Password
                                     </button>
